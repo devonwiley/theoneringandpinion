@@ -1,306 +1,1050 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RANDYS Worldwide — Operations Dashboards</title>
-  <style>
-    :root { --orange:#F26122; --black:#231F20; --gray:#6b6660; --line:#e6e2dc; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:'Segoe UI',system-ui,Arial,sans-serif; color:var(--black);
-           display:flex; min-height:100vh; align-items:center; justify-content:center; padding:24px;
-           background:#12181c; }
-    /* Full-page photo background with a readable scrim (fixed so it stays put on scroll). */
-    body::before { content:""; position:fixed; inset:0; z-index:-1;
-           background:linear-gradient(rgba(18,24,28,.42), rgba(18,24,28,.62)), url('bg.jpg') center/cover no-repeat fixed; }
-    .wrap { width:100%; max-width:1080px; }
-    .head { display:flex; align-items:baseline; gap:12px; margin-bottom:4px; }
-    h1 { font-size:28px; margin:0; letter-spacing:.3px; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.55); }
-    .bar { height:4px; width:64px; background:var(--orange); border-radius:2px; margin:14px 0 26px; box-shadow:0 1px 6px rgba(0,0,0,.4); }
-    .tag { color:rgba(255,255,255,.9); font-size:13px; text-transform:uppercase; letter-spacing:1px; text-shadow:0 1px 8px rgba(0,0,0,.5); }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .card.wide { grid-column:1 / -1; }
-    @media (max-width:900px){ .cards{ grid-template-columns:1fr 1fr; } }
-    @media (max-width:620px){ .cards{ grid-template-columns:1fr; } }
-    /* Collapsible section groups (native <details>, no JS). */
-    .group { margin-bottom:26px; }
-    .group > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px;
-             color:#fff; font-size:14px; font-weight:600; letter-spacing:.6px; text-transform:uppercase;
-             padding:10px 2px; margin-bottom:16px; text-shadow:0 1px 8px rgba(0,0,0,.6);
-             border-bottom:1px solid rgba(255,255,255,.2); }
-    .group > summary::-webkit-details-marker { display:none; }
-    .group > summary::before { content:"▸"; color:var(--orange); font-size:13px; transition:transform .15s ease; }
-    .group[open] > summary::before { transform:rotate(90deg); }
-    .group > summary .count { margin-left:auto; font-size:12px; font-weight:500; letter-spacing:0;
-             text-transform:none; color:rgba(255,255,255,.7); }
-    a.card { display:block; text-decoration:none; color:inherit; background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.5);
-             border-radius:12px; padding:22px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-             box-shadow:0 6px 22px rgba(0,0,0,.22); transition:transform .12s ease, box-shadow .12s ease, border-color .12s; }
-    a.card:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,0,0,.32); border-color:var(--orange); }
-    .card h2 { margin:0 0 6px; font-size:18px; }
-    .card p { margin:0; color:var(--gray); font-size:13px; line-height:1.5; }
-    .card .go { margin-top:14px; color:var(--orange); font-weight:600; font-size:13px; }
-    footer { margin-top:28px; color:rgba(255,255,255,.9); font-size:12px; text-shadow:0 1px 8px rgba(0,0,0,.6); }
-    /* Championship-belt tile: photo background with a scrim so the overlaid text stays readable. */
-    a.card.belt { background:#231F20 url('champion-belt.png') center/cover no-repeat; color:#fff; border-color:rgba(242,97,34,.6); position:relative; overflow:hidden; }
-    a.card.belt::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(35,31,32,.55), rgba(35,31,32,.72)); }
-    a.card.belt h2, a.card.belt p, a.card.belt .go { position:relative; z-index:1; }
-    a.card.belt h2 { color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.8); }
-    a.card.belt p { color:rgba(255,255,255,.94); text-shadow:0 1px 8px rgba(0,0,0,.85); }
-    a.card.belt .go { color:#FFC46B; text-shadow:0 1px 8px rgba(0,0,0,.85); }
-    a.card.belt:hover { border-color:var(--orange); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="head"><h1>RANDYS Worldwide</h1><span class="tag">Operations</span></div>
-    <div class="bar"></div>
-    <details class="group">
-      <summary>Sales and Open Orders <span class="count">6 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://openorders.vercel.app/">
-          <h2>All Open Orders</h2>
-          <p>Combined RANDYS + IQMS open-order backlog in one view — composition by status, by system, and IQMS by brand.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://randysopenorders.vercel.app/">
-          <h2>RANDYS Open Orders</h2>
-          <p>Past due / current / future backlog, fillable-from-stock, make vs. buy, and vendor exposure.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://iqmsopenorders.vercel.app/">
-          <h2>IQMS Open Orders</h2>
-          <p>Open order backlog across the IQMS brands (Carli, Cognito, Icon, LaserTech, Van Compass) — past due / current / future by customer and brand.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://pm-action-tracking-dashboard.vercel.app/">
-          <h2>Backlog Dashboard</h2>
-          <p>Autoparts Manufacturing — backlog trends &amp; action tracking.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://bookings-dashboard-ten.vercel.app/#bookings">
-          <h2>Bookings Report</h2>
-          <p>GP + IQMS daily bookings by order date — current / future buckets and stock-actionability rating.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://cancellation-dashboard-two.vercel.app/">
-          <h2>Cancellations</h2>
-          <p>Cancelled order lines — units and revenue lost, by customer, brand, and reason.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Executive &amp; KPIs <span class="count">3 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://councilofelron.vercel.app/">
-          <h2>Council of Elron</h2>
-          <p>Executive dashboard — month-to-date sales, open purchase orders, inventory levels, and production KPIs.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://ops-kpi-dashboard-seven.vercel.app/">
-          <h2>RWW Key Performance Indicators</h2>
-          <p>Operational KPIs for month-over-month tracking and comparison.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://rww-productivity-metrics.vercel.app/">
-          <h2>Productivity Metrics</h2>
-          <p>Units produced and revenue / lines invoiced per location across GP warehouses and IQMS plants.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Finance <span class="count">5 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://accounts-payable-eta.vercel.app/">
-          <h2>Accounts Payable Dashboard</h2>
-          <p>Accounting tool to review brand aging, vendor exposure, and payment-cycle selection.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://rww-accounts-receivable.vercel.app/">
-          <h2>Accounts Receivable Dashboard</h2>
-          <p>Receivables aging by brand and customer — net AR, credit limits, and exposure across GP entities.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://randysww-treasury.vercel.app/">
-          <h2>Excess &amp; Obsolete Assessment</h2>
-          <p>Identify and analyze excess &amp; obsolete inventory by SKU — customizable time windows, demand basis, and entity selection.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://marginanalysis.vercel.app/">
-          <h2>Margin Analysis</h2>
-          <p>Invoice-line gross margin across GP + IQMS — revenue, cost, and margin by brand, customer, and item.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://braveheart-steel.vercel.app/">
-          <h2>P&amp;L Explorer</h2>
-          <p>Financial analysis visualization tool for P&amp;L element trends and year-over-year comparisons.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>People and Culture <span class="count">2 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://randyslabordashboard.vercel.app/">
-          <h2>HR Metric Dashboard</h2>
-          <p>People &amp; culture analytics — headcount, FTE, and labor cost by department and company, filterable by month, employee type, and labor class.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card belt" href="https://tti-brand-leaderboard-seven.vercel.app/">
-          <h2>RWW Champion</h2>
-          <p>Monthly brand competition across 5 key targets to improve. The championship belt is awarded each month to our most improved business unit.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Engineering &amp; NPI <span class="count">1 dashboard</span></summary>
-      <div class="cards">
-        <a class="card" href="https://rww-product-hub.vercel.app/">
-          <h2>Product &amp; Engineering HQ</h2>
-          <p>Central hub for product performance, pricing, and the NPI pipeline — plus performance reports, ticketing, and brand management tools.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Production Planning <span class="count">8 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://fellowshipoftheringandpinion.vercel.app/">
-          <h2>RANDYS Production Planner</h2>
-          <p>Build priority, on-hand inventory, buildable quantities and transfers across the DC network.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://carlisuspension.vercel.app/">
-          <h2>CARLI Production Planner</h2>
-          <p>Carli demand vs. live on-hand — fulfill-from-stock, build priority, and purchasing priority across the multi-level BoM.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://iconvehicledyn.vercel.app/">
-          <h2>ICON Production Planner</h2>
-          <p>ICON Vehicle Dynamics demand vs. live on-hand — fulfill-from-stock, build priority, and purchasing priority across the multi-level BoM.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://cognitomotorsports.vercel.app/">
-          <h2>Cognito Production Planner</h2>
-          <p>Cognito Motorsports demand vs. live on-hand — fulfill-from-stock, build priority, and purchasing priority across the multi-level BoM.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://battleofthefivedcs.vercel.app/">
-          <h2>RANDYS Sales Fulfillment</h2>
-          <p>Company-wide RANDYS demand vs. live on-hand — fulfill-from-stock, build priority, and purchasing priority across the multi-level BoM.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://reman-z.vercel.app/">
-          <h2>Reman Planning</h2>
-          <p>Reman scheduling across transfer cases, manual transmissions, and differentials.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://rwwcapacityplanning.vercel.app/">
-          <h2>RANDYS Capacity Planning</h2>
-          <p>Traction and labor assembly scheduler. Purchase Order and Material order overlay with lane scheduling functionality.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://project-campus-dashboard.vercel.app/monitor.html">
-          <h2>Labor and Production Metrics for DC Network</h2>
-          <p>Labor and production data for the RANDYS distribution center network — analyzing revenue generation, labor expenses, and unit production each month.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>SIOP and Forecasting <span class="count">5 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://forecast-dashboard-seven.vercel.app/">
-          <h2>SIOP Planning HUB</h2>
-          <p>Forecasting &amp; inventory stocking KPIs along with purchase order placement tools.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://carli-forecasting.vercel.app/">
-          <h2>Carli Forecasting</h2>
-          <p>Carli forecast review tool showing historical demand, projected units and dollars per month, and exception and omission analysis.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://icon-forecasting.vercel.app/">
-          <h2>ICON Forecasting</h2>
-          <p>ICON forecast review tool showing historical demand, projected units and dollars per month, and exception and omission analysis.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://cognito-forecasting.vercel.app/">
-          <h2>Cognito Forecasting</h2>
-          <p>Cognito forecast review tool showing historical demand, projected units and dollars per month, and exception and omission analysis.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://rww-crystalball.vercel.app/">
-          <h2>Forecast Explorer</h2>
-          <p>Visualization tool to review forecasted demand vs. warehouse supply.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Supply Chain and Procurement <span class="count">4 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://purchasingagent.vercel.app/">
-          <h2>Open PO Analysis</h2>
-          <p>Open purchase orders combined with sales-order demand by SKU — inventory commitments, vendor performance, and demand exposure across receipt timeframes.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://purchasing-hub-beta.vercel.app/">
-          <h2>Purchasing Hub</h2>
-          <p>Purchasing planning &amp; execution dashboards — long-range planning, reorder, and open backlog. Each is recomputed from live source data and refreshed daily.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://randys-lcr-ppv.vercel.app/">
-          <h2>Purchase Price Variance</h2>
-          <p>PPV across GP + IQMS — actual vs. standard cost by vendor and item, with outside-processing and multi-basis cost handling.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://rww-packaging.vercel.app/">
-          <h2>Packaging Vendor Spend</h2>
-          <p>Packaging spend dashboard for all IQMS and GP entities. Includes breakdown by vendor and SKU, driven by paid invoice detail.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>National Accounts <span class="count">2 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://safetynet-bnpv.vercel.app/">
-          <h2>AutoZone Analytics Hub</h2>
-          <p>AutoZone account management tools — order analysis &amp; fill tools, historical sales, penalty &amp; fee tracker, and cancellations.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://oreilly-hub.vercel.app/index.html">
-          <h2>O'Reilly Analytics Hub</h2>
-          <p>O'Reilly account management tools — order analysis &amp; fill tools, historical sales, penalty &amp; fee tracker, and cancellations.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <details class="group">
-      <summary>Returns Processing <span class="count">3 dashboards</span></summary>
-      <div class="cards">
-        <a class="card" href="https://thetwotowers.vercel.app/">
-          <h2>RANDYS RGA Tracker</h2>
-          <p>Return authorization tracking through receipt, inspection, credit, and completion stages, with the GP credit link by invoice.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://autozone-rga.vercel.app/">
-          <h2>AutoZone Returns Liability</h2>
-          <p>Tracking tool to identify RGA liability identified by AutoZone and the amount of credit issued by RANDYS.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-        <a class="card" href="https://returnoftheringandpinion.vercel.app/">
-          <h2>O'Reilly RGA Processing</h2>
-          <p>Return Goods Authorization processing — scan containers against expected items for receiving.</p>
-          <div class="go">Open dashboard →</div>
-        </a>
-      </div>
-    </details>
-    <footer>Confidential — RANDYS Worldwide internal operations. Data refreshed from the warehouse.</footer>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O'Reilly RGA Receiving Lookup</title>
+<script src="rga_data.js"></script>
+<style>
+  :root{
+    --brand-orange:#F26122; --brand-orange-light:#FF7936; --brand-black:#231F20;
+    --brand-gray-light:#E9E9E9; --brand-gray:#B3B3B3; --brand-white:#FFFFFF;
+    --font-heading:'Antique Olive Bold','Arial Narrow',sans-serif;
+    --font-body:'Helvetica Neue',Helvetica,Arial,sans-serif;
+    --ok:#1f8a44; --ok-bg:#e6f4ea; --warn:#b3690a; --warn-bg:#fdf1e2; --err:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font-body);color:var(--brand-black);background:var(--brand-gray-light);}
+  a{color:var(--brand-orange);text-decoration:none}
+
+  header{background:var(--brand-black);color:var(--brand-white);padding:14px 20px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header img{height:44px}
+  header .ttl{font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.5px;
+    font-size:20px;line-height:1}
+  header .sub{color:var(--brand-gray);font-size:12px;margin-top:3px}
+  header .meta{margin-left:auto;text-align:right;font-size:12px;color:var(--brand-gray)}
+  header .meta b{color:var(--brand-white)}
+  .cloud{margin-top:3px;font-weight:bold;font-size:11px}
+  .cloud.ok{color:#7CFC9A}
+  .cloud.warn{color:#FFC08A}
+  .cloud.local{color:var(--brand-gray)}
+
+  .tabbar{display:flex;gap:2px;background:var(--brand-black);padding:0 16px}
+  .tab{background:none;border:none;color:var(--brand-gray);font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.5px;font-size:13px;padding:12px 22px;cursor:pointer;border-bottom:3px solid transparent}
+  .tab:hover{color:#fff}
+  .tab.active{color:#fff;border-bottom-color:var(--brand-orange)}
+
+  .repbar{display:flex;align-items:center;gap:14px;padding:14px 16px 0;max-width:1400px;margin:0 auto}
+  .repsync{font-size:12px;color:var(--brand-gray)}
+  .repwrap{display:flex;gap:16px;padding:16px;max-width:1400px;margin:0 auto;align-items:flex-start;flex-wrap:wrap}
+  .tile{background:var(--brand-white);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:18px;flex:1 1 420px;min-width:330px}
+  .tile h3{font-family:var(--font-heading);text-transform:uppercase;font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .tile h3 .badge2{color:#fff;border-radius:20px;padding:2px 11px;font-size:14px}
+  .kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .kpi{background:var(--brand-gray-light);border-radius:6px;padding:10px 14px;min-width:104px;flex:1 1 auto}
+  .kpi .n{font-size:22px;font-weight:bold;font-family:var(--font-heading);line-height:1.1}
+  .kpi .l{font-size:10.5px;text-transform:uppercase;color:#555;letter-spacing:.4px;margin-top:2px}
+  .replist{max-height:46vh;overflow:auto;border:1px solid var(--brand-gray-light);border-radius:6px;font-size:13px}
+  .reprow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px solid var(--brand-gray-light)}
+  .reprow:hover{background:var(--brand-gray-light)}
+  .reprow .grow{flex:1;min-width:0}
+  .reprow .c1{font-weight:bold}
+  .reprow .c2{font-size:11px;color:var(--brand-gray)}
+  .reprow.clickable{cursor:pointer}
+  .reprow .rt{font-size:11px;color:#555;text-align:right;white-space:nowrap}
+  .tilefoot{margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .tilefoot label{font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .tileempty{color:var(--brand-gray);padding:26px 10px;text-align:center}
+  .gpok{display:inline-block;background:#e6f0fa;color:#1f5fa0;border-radius:10px;padding:1px 7px;font-size:10.5px;font-weight:bold;white-space:nowrap}
+  .reprow.gp-ready{box-shadow:inset 3px 0 0 var(--ok)}
+  .reprow.gp-missing{box-shadow:inset 3px 0 0 var(--warn)}
+  .reconnote{font-size:12px;font-weight:bold;margin:0 0 8px}
+  .reconnote.ok{color:var(--ok)} .reconnote.warn{color:var(--warn)}
+
+  .wrap{display:flex;gap:16px;padding:16px;align-items:flex-start;max-width:1400px;margin:0 auto}
+  .side{flex:0 0 300px;position:sticky;top:16px}
+  .main{flex:1 1 auto;min-width:0}
+  @media(max-width:900px){.wrap{flex-direction:column}.side{position:static;width:100%;flex-basis:auto}}
+
+  .card{background:var(--brand-white);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:16px;margin-bottom:16px}
+
+  .searchbox label{font-family:var(--font-heading);text-transform:uppercase;font-size:13px;letter-spacing:.5px;display:block;margin-bottom:8px}
+  .searchbox input{width:100%;font-size:22px;padding:12px 14px;border:2px solid var(--brand-gray);border-radius:6px;outline:none}
+  .searchbox input:focus{border-color:var(--brand-orange)}
+  .searchbox .hint{font-size:12px;color:var(--brand-gray);margin-top:6px}
+  .searchbox label{margin-top:14px}
+  .searchbox > label:first-child{margin-top:0}
+  .orline{display:flex;align-items:center;text-align:center;color:var(--brand-gray);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin:12px 0 2px}
+  .orline::before,.orline::after{content:"";flex:1;height:1px;background:var(--brand-gray-light)}
+  .orline span{padding:0 10px}
+
+  .listttl{font-family:var(--font-heading);text-transform:uppercase;font-size:12px;letter-spacing:.5px;color:var(--brand-black);margin:0 0 8px}
+  .filter{width:100%;padding:8px;border:1px solid var(--brand-gray);border-radius:5px;margin-bottom:8px;font-size:13px}
+  .clist{max-height:60vh;overflow:auto;border:1px solid var(--brand-gray-light);border-radius:6px}
+  .crow{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-bottom:1px solid var(--brand-gray-light);cursor:pointer;font-size:13px}
+  .crow:hover{background:var(--brand-gray-light)}
+  .crow.active{background:var(--brand-orange);color:#fff}
+  .crow.active .c2{color:#ffe}
+  .crow.done{background:var(--ok-bg)}
+  .crow.active.done{background:var(--brand-orange)}
+  .crow .c1{font-weight:bold}
+  .crow .c2{color:var(--brand-gray);font-size:12px}
+  .crow .dot{font-size:11px}
+
+  .rgahdr{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+  .rgahdr h2{font-family:var(--font-heading);text-transform:uppercase;margin:0;font-size:26px;color:var(--brand-black)}
+  .rgahdr .pill{background:var(--brand-black);color:#fff;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+  .rgahdr .kv{font-size:13px;color:var(--brand-black)}
+  .rgahdr .kv b{color:var(--brand-gray);font-weight:normal;text-transform:uppercase;font-size:11px;letter-spacing:.5px;display:block}
+
+  .prog{margin:14px 0 4px;background:var(--brand-gray-light);border-radius:20px;height:22px;overflow:hidden;position:relative}
+  .prog>div{background:var(--ok);height:100%;width:0;transition:width .2s}
+  .prog span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:var(--brand-black)}
+
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+  thead th{background:var(--brand-black);color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.5px;padding:9px 8px;text-align:left;position:sticky;top:0}
+  tbody td{padding:8px;border-bottom:1px solid var(--brand-gray-light);vertical-align:middle}
+  tbody tr.rcv{background:var(--ok-bg)}
+  tbody tr.disc{background:var(--warn-bg)}
+  .item{font-weight:bold;font-size:16px;white-space:nowrap}
+  .rpart{font-weight:bold;color:var(--brand-orange);white-space:nowrap}
+  .desc{font-size:13px;min-width:180px;line-height:1.25}
+  input.good,input.dmg{width:58px}
+  input.dmg{border-color:#d98a8a;background:#fff6f6}
+  th.dmghdr{color:#ffd0d0}
+  .cond{width:100%;min-width:150px;padding:6px;border:1px solid var(--brand-gray);border-radius:5px;font-size:12px;background:#fff}
+  .note{min-width:220px}
+  input.cust{width:100%;min-width:90px;padding:6px;border:1px solid var(--brand-gray);border-radius:5px;font-size:13px}
+  .muted{color:var(--brand-gray);font-size:11px}
+  .rowdel{border:none;background:none;color:var(--err);font-weight:bold;font-size:15px;cursor:pointer;line-height:1}
+  .rowdel:hover{color:#fff;background:var(--err);border-radius:4px}
+  .addrow{margin:10px 0 0}
+  .inspbanner{margin:10px 0 0}
+  .inspbanner.done{background:var(--ok-bg);color:var(--ok);font-weight:bold;padding:10px 14px;border-radius:6px;border:1px solid var(--ok)}
+  .qexp{font-weight:bold;text-align:center}
+  input[type=number]{width:66px;padding:6px;border:1px solid var(--brand-gray);border-radius:5px;font-size:15px;text-align:center}
+  input.note{width:100%;padding:6px;border:1px solid var(--brand-gray);border-radius:5px;font-size:13px}
+  .chk{width:22px;height:22px;cursor:pointer}
+  td.center{text-align:center}
+  .badge{font-size:11px;font-weight:bold;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .badge.short{background:var(--warn-bg);color:var(--warn)}
+  .badge.over{background:#eae6f4;color:#5b3ea0}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+
+  .btn{font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.5px;border:none;border-radius:4px;padding:10px 18px;font-size:13px;cursor:pointer}
+  .btn.primary{background:var(--brand-orange);color:#fff}
+  .btn.primary:hover{background:var(--brand-orange-light)}
+  .btn.ghost{background:#fff;color:var(--brand-black);border:1px solid var(--brand-gray)}
+  .btn.ghost:hover{background:var(--brand-gray-light)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .toolbar .sp{margin-left:auto}
+  .empty{color:var(--brand-gray);text-align:center;padding:50px 20px}
+  .empty .big{font-size:52px}
+  .savednote{font-size:12px;color:var(--ok);font-weight:bold}
+  .notfound{background:var(--warn-bg);color:var(--warn);padding:14px;border-radius:6px;font-weight:bold}
+  kbd{background:var(--brand-gray-light);border-radius:3px;padding:1px 6px;font-size:11px;border:1px solid var(--brand-gray)}
+
+  /* ---- printable O'Reilly's Returns inspection sheet ---- */
+  #printroot{display:none}
+  .sheet{font-family:Arial,Helvetica,sans-serif;color:#000;box-sizing:border-box}
+  .sheet .tophdr{display:flex;justify-content:space-between;font-size:9pt;font-weight:bold;margin-bottom:4pt}
+  .sheet table.insp{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet table.insp td{border:0.75pt solid #000;font-size:9pt;padding:2pt 3pt;overflow:hidden;vertical-align:top}
+  .sheet .titlerow td{text-align:center;font-size:14pt;font-weight:bold;letter-spacing:.5px;padding:5pt;border-bottom:none}
+  .sheet .inforow td{height:30pt;font-size:8pt;font-weight:bold;vertical-align:top}
+  .sheet .inforow td .val{display:block;font-size:11pt;font-weight:bold;margin-top:3pt}
+  .sheet .colhdr td{font-size:8pt;font-weight:bold;text-align:center;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet tbody.data td{height:19pt}
+  .sheet td.c{text-align:center}
+  .sheet .foot{display:flex;gap:40pt;font-size:9pt;font-weight:bold;margin-top:6pt}
+  .sheet .foot .ln{border-bottom:1pt solid #000;display:inline-block;min-width:70pt}
+  @media screen{ .sheet{width:7.5in;margin:16px auto;padding:0;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.3)} }
+  @media print{
+    @page{ size:letter portrait; margin:0.5in; }
+    body>*:not(#printroot){display:none !important}
+    #printroot{display:block !important}
+    .sheet{page-break-after:always}
+    .sheet:last-child{page-break-after:auto}
+  }
+</style>
+
+<header>
+  <img src="randys-horizontal.png" alt="RANDYS Worldwide" onerror="this.style.display='none'">
+  <div>
+    <div class="ttl">O'Reilly RGA Receiving Lookup</div>
+    <div class="sub">Scan or enter a container number to see the items expected inside</div>
   </div>
-</body>
-</html>
+  <div class="meta">
+    <div>Data refreshed: <b id="gen">—</b></div>
+    <div><b id="ccount">0</b> containers &middot; <b id="dccount">0</b> DC(s)</div>
+    <div id="cloud" class="cloud"></div>
+  </div>
+</header>
+
+<div class="tabbar">
+  <button class="tab active" data-tab="inspection">Receiving Inspection</button>
+  <button class="tab" data-tab="reporting">Reporting</button>
+  <button class="tab" data-tab="credits">Credits</button>
+</div>
+
+<div id="tab-inspection">
+<div class="wrap">
+  <div class="side">
+    <div class="card searchbox">
+      <label for="qrgs">RGS #</label>
+      <input id="qrgs" inputmode="numeric" placeholder="e.g. 346877" autocomplete="off" spellcheck="false">
+      <div class="hint">Find the container(s) for an RGS number.</div>
+      <div class="orline"><span>or</span></div>
+      <label for="q">Container #</label>
+      <input id="q" placeholder="e.g. R000291751" autocomplete="off" spellcheck="false">
+      <div class="hint">Scan the barcode, or type any part of a container / RGS # to filter the list below and click the right one.</div>
+    </div>
+    <div class="card">
+      <div class="listttl">All Containers</div>
+      <input id="filter" class="filter" placeholder="Filter list… (container, RGS, item)">
+      <div id="clist" class="clist"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div id="result" class="card">
+      <div class="empty">
+        <div class="big">📦</div>
+        <p>Enter a container number to begin receiving.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /tab-inspection -->
+
+<div id="tab-reporting" style="display:none">
+  <div class="repbar">
+    <button class="btn primary rep-refresh">🔄 Refresh data</button>
+    <span class="rep-synced repsync"></span>
+  </div>
+  <div class="repwrap">
+    <div class="tile" id="tile-incomplete"></div>
+    <div class="tile" id="tile-complete"></div>
+  </div>
+</div>
+
+<div id="tab-credits" style="display:none">
+  <div class="repbar">
+    <button class="btn primary rep-refresh">🔄 Refresh data</button>
+    <span class="rep-synced repsync"></span>
+  </div>
+  <div class="repwrap">
+    <div class="tile" id="tile-closed"></div>
+  </div>
+</div>
+
+<div id="printroot"></div>
+
+<script>
+const DATA = window.RGA_DATA || {containers:{},dcs:[],generated:"(no data)"};
+const CONT = DATA.containers || {};
+const LSKEY = "oreilly_rga_v1";
+
+// ---- persisted receiving state (per container) ----
+function loadState(){ try{return JSON.parse(localStorage.getItem(LSKEY))||{}}catch(e){return {}} }
+function saveState(s){ localStorage.setItem(LSKEY, JSON.stringify(s)); }
+let STATE = loadState();     // { container: { rows:{key:{rcv,recv,note}}, updated } }
+
+function itemKey(it){ return it.item+"|"+it.program; }
+function contState(c){ return (STATE[c] = STATE[c] || {rows:{},updated:null}); }
+
+// ---- shared cloud save (Neon via serverless /api) — localStorage fallback on file:// ----
+const REMOTE = /^https?:$/.test(location.protocol);   // only the hosted site can reach the API
+const API = "api/rga-receiving";
+let EDITOR = "";   // NOT persisted — set transiently per completion (inspector prompted each time)
+function setCloud(txt, cls){ const e=document.getElementById('cloud'); if(e){ e.textContent=txt; e.className='cloud '+(cls||''); } }
+function stateFromServer(serverState, inspections){
+  const out = {};
+  for(const cont in serverState){
+    if(!out[cont]) out[cont] = {rows:{}, updated:null};
+    for(const k in serverState[cont]){
+      const r = serverState[cont][k];
+      out[cont].rows[k] = {
+        good:(r.good!=null?String(r.good):(r.recv!=null?String(r.recv):"")),   // legacy recv -> good
+        dmg:(r.dmg!=null?String(r.dmg):""),
+        condition:r.condition||"", note:r.note||"",
+        custom:!!r.custom, item:r.item||"", randys:r.randys||"", desc:r.desc||""
+      };
+    }
+  }
+  if(inspections) for(const cont in inspections){
+    if(!out[cont]) out[cont] = {rows:{}, updated:null};
+    const i = inspections[cont];
+    out[cont].completed = !!i.completed; out[cont].completedBy = i.by||""; out[cont].completedAt = i.at||null;
+    out[cont].credited = !!i.credited; out[cont].creditedBy = i.creditedBy||""; out[cont].creditedAt = i.creditedAt||null;
+  }
+  return out;
+}
+async function pullAll(){
+  if(!REMOTE){ setCloud("💾 Local save only", "local"); return; }
+  try{
+    setCloud("☁ syncing…","");
+    const res = await fetch(API, {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const j = await res.json();
+    STATE = stateFromServer(j.state||{}, j.inspections||{});
+    saveState(STATE);                       // offline cache mirror
+    setCloud("☁ Cloud save on","ok");
+  }catch(e){
+    console.warn("cloud pull failed", e);
+    setCloud("⚠ Offline — using local copy","warn");   // keep existing STATE/localStorage
+  }
+}
+async function postJSON(payload){
+  payload.editor = EDITOR || null;
+  try{
+    setCloud("☁ saving…","");
+    const res = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    setCloud("☁ Saved","ok");
+    return true;
+  }catch(e){
+    console.warn("cloud save failed", e);
+    setCloud("⚠ Save failed — kept locally","warn");
+    return false;
+  }
+}
+function rowPayload(k, r){
+  return { item_key:k, good:(blank(r.good)?null:r.good), dmg:(blank(r.dmg)?null:r.dmg),
+    condition:r.condition||null, note:r.note||"",
+    custom:!!r.custom, oreilly_item:r.item||null, randys_part:r.randys||null, descr:r.desc||null };
+}
+function pushRow(container, k){
+  if(!REMOTE) return;
+  const r = (STATE[container] && STATE[container].rows[k]) || {};
+  postJSON(Object.assign({container}, rowPayload(k, r)));
+}
+function pushBulk(container){
+  if(!REMOTE) return;
+  const rows = STATE[container] ? STATE[container].rows : {};
+  const items = Object.keys(rows).map(k=> rowPayload(k, rows[k]));
+  if(items.length) postJSON({container, items});
+}
+function pushDelete(container, k){ if(REMOTE) postJSON({container, item_key:k, delete:true}); }
+function pushComplete(container){ if(REMOTE) postJSON({container, complete:true}); }
+function pushReset(container){ if(REMOTE) postJSON({container, reset:true}); }
+// Explicit, user-triggered refresh only (never auto-fires — auto-pull was wiping
+// just-inserted rows and un-synced completions). Re-renders whichever tab is open.
+async function manualRefresh(){
+  await pullAll();
+  renderList();
+  const rep = document.getElementById('tab-reporting');
+  const cre = document.getElementById('tab-credits');
+  if((rep && rep.style.display!=='none') || (cre && cre.style.display!=='none')) renderReporting();
+  else if(activeContainer && CONT[activeContainer]) show(activeContainer);
+  setSynced();
+}
+function setSynced(){
+  const txt = REMOTE ? ('Last synced ' + new Date().toLocaleTimeString()) : 'Local mode — no cloud sync';
+  document.querySelectorAll('.rep-synced').forEach(e=> e.textContent = txt);
+}
+
+// ---- header meta ----
+document.getElementById('gen').textContent = DATA.generated || '—';
+document.getElementById('ccount').textContent = Object.keys(CONT).length;
+document.getElementById('dccount').textContent = (DATA.dcs||[]).length;
+
+// ---- container list (sidebar) ----
+const listEl = document.getElementById('clist');
+// default sort: newest request date first (undated fall to the bottom)
+const allContainers = Object.values(CONT).sort((a,b)=>{
+  const da=a.requestDate||'', db=b.requestDate||'';
+  if(da && db) return da>db?-1:(da<db?1:0);
+  if(da) return -1; if(db) return 1;
+  return (b.rgs||0)-(a.rgs||0);
+});
+let activeContainer = null;
+
+// received-condition dropdown options
+const CONDITIONS = ["GOOD","INSTALLED","RUSTED","MISSING COMPONENTS",
+  "INSTALLED & MISSING COMPONENTS","NO LABEL","PART OF KIT","WRONG PART RCVD"];
+
+// O'Reilly item # -> {randys,desc}, built from all loaded containers (auto-fill for inserted rows)
+const OREILLY_LOOKUP = {};
+for(const c of allContainers) for(const it of c.items)
+  if(it.item && !OREILLY_LOOKUP[it.item]) OREILLY_LOOKUP[it.item] = {randys:it.randys||'', desc:it.desc||''};
+
+let customSeq = 0;
+function newCustomKey(){ return "ADD|" + Date.now().toString(36) + "-" + (customSeq++).toString(36); }
+
+// rows to render = expected items (from data) + any inserted custom rows (from saved state)
+function displayRows(c){
+  const st = contState(c.container);
+  const rows = c.items.map(it=>({ key:itemKey(it), item:it.item, randys:it.randys||'', desc:it.desc||'', exp:it.qty, custom:false }));
+  for(const k in st.rows){
+    const r = st.rows[k];
+    if(r && r.custom) rows.push({ key:k, item:r.item||'', randys:r.randys||'', desc:r.desc||'', exp:'', custom:true });
+  }
+  return rows;
+}
+function blank(v){ return v==='' || v==null; }
+function counted(r){ return r && (!blank(r.good) || !blank(r.dmg)); }   // any Good or DMG entered
+function rowClass(row, r){
+  if(!counted(r)) return '';                                 // not counted yet
+  const good = Number(r.good||0), dmg = Number(r.dmg||0);
+  const problem = row.custom || dmg>0 || (good+dmg)!==Number(row.exp||0);
+  return problem ? 'disc' : 'rcv';
+}
+// migrate an older state row (single "recv"/"rcv") into the Good/DMG model
+function migrateRow(r){
+  if(r.good===undefined) r.good = (!blank(r.recv) ? String(r.recv) : "");
+  if(r.dmg===undefined)  r.dmg  = "";
+  if(r.condition===undefined) r.condition = "";
+  delete r.rcv; delete r.recv;
+}
+function rowMeta(k, r){
+  if(r && r.custom) return {key:k, exp:'', custom:true};
+  const c = CONT[activeContainer];
+  const it = (c && c.items.find(x=> itemKey(x)===k)) || {qty:0};
+  return {key:k, exp:it.qty, custom:false};
+}
+
+function progressOf(c){
+  const st = STATE[c.container];
+  const customN = st ? Object.values(st.rows).filter(r=> r && r.custom).length : 0;
+  const n = c.items.length + customN;
+  let done = 0;
+  if(st) done = Object.values(st.rows).filter(r=> counted(r)).length;
+  return {done, n, completed: !!(st && st.completed)};
+}
+
+let listFilter = "";                 // shared by the scan box, RGS box and sidebar filter
+let listMode = "any";                // "any" (multi-field) | "rgs" (RGS number only)
+function matchOne(c, f, mode){
+  f = f.trim().toLowerCase();
+  if(!f) return true;
+  if(mode === "rgs") return String(c.rgs).includes(f.replace(/[^0-9]/g,''));
+  if(c.container.toLowerCase().includes(f)) return true;
+  if(String(c.rgs).includes(f)) return true;
+  return c.items.some(it=> it.item.toLowerCase().includes(f)
+    || (it.randys||'').toLowerCase().includes(f)
+    || (it.desc||'').toLowerCase().includes(f));
+}
+function matchContainers(f, mode="any"){ return allContainers.filter(c=> matchOne(c, f, mode)); }
+function renderList(filter, mode){
+  if(filter!==undefined) listFilter = filter;   // undefined = re-render with current filter
+  if(mode!==undefined) listMode = mode;
+  listEl.innerHTML = "";
+  const rows = allContainers.filter(c=> matchOne(c, listFilter, listMode));
+  if(!rows.length){ listEl.innerHTML='<div class="crow"><span class="c2">No matches</span></div>'; return; }
+  for(const c of rows){
+    const p = progressOf(c);
+    const div = document.createElement('div');
+    div.className = 'crow'+(c.container===activeContainer?' active':'')+(p.completed?' done':'');
+    const dateStr = c.requestDateDisplay ? esc(c.requestDateDisplay) : '—';
+    div.innerHTML = `<span><span class="c1">${c.container}</span><br><span class="c2">RGS ${c.rgs} · 📅 ${dateStr}</span></span>`+
+      `<span class="c2" style="text-align:right">${c.distinctItems} items<br><span class="dot">${p.completed?'✅ complete':p.done+'/'+p.n+' counted'}</span></span>`;
+    div.onclick = ()=> show(c.container);
+    listEl.appendChild(div);
+  }
+}
+
+// ---- render a container's checklist ----
+const resultEl = document.getElementById('result');
+
+function show(container){
+  const c = CONT[container];
+  if(!c){
+    resultEl.innerHTML = `<div class="notfound">Container <b>${container}</b> not found. Check the number, or click Refresh data if this is a new request.</div>`;
+    activeContainer=null; renderList(); return;
+  }
+  activeContainer = container;
+  const st = contState(container);
+  // ensure each expected line has a state row — Good/DMG start BLANK (must be entered)
+  for(const it of c.items){
+    const k = itemKey(it);
+    if(!st.rows[k]) st.rows[k] = {good:"", dmg:"", condition:"", note:""};
+    else migrateRow(st.rows[k]);
+  }
+  for(const k in st.rows){ if(st.rows[k] && st.rows[k].custom) migrateRow(st.rows[k]); }
+
+  const rowsHtml = displayRows(c).map(row=> renderRow(row, st.rows[row.key])).join("");
+
+  resultEl.innerHTML = `
+    <div class="rgahdr">
+      <h2>${c.container}</h2>
+      <span class="pill">RGS ${c.rgs}</span>
+      <div class="kv"><b>DC</b>${c.dc||''}</div>
+      <div class="kv"><b>Request date</b>${esc(c.requestDateDisplay||'—')}</div>
+      <div class="kv"><b>Distinct items</b>${c.distinctItems}</div>
+      <div class="kv"><b>Total qty expected</b>${c.totalQty}</div>
+      ${c.gpCredit?`<div class="kv"><b>GP credit</b>${fmtMoney(c.gpCredit.amount)} / exp ${fmtMoney(containerValue(c))} · ${esc(c.gpCredit.date||'')}</div>`:''}
+      <div class="kv"><b>Source file</b><span title="${esc(c.file)}">${esc(c.file)}</span></div>
+      <span class="sp"></span>
+      <button class="btn primary" data-act="complete">✔ Inspection complete</button>
+    </div>
+    <div id="inspbanner" class="inspbanner"></div>
+    <div class="prog"><div id="pbar"></div><span id="ptext"></span></div>
+    <div class="tablewrap"><table>
+      <thead><tr>
+        <th>O'Reilly Item #</th><th>RANDYS Part #</th><th>Description</th>
+        <th>Exp</th><th>Good</th><th class="dmghdr">DMG</th><th>Condition (of DMG)</th><th>Note</th><th style="width:30px"></th>
+      </tr></thead>
+      <tbody id="tbody">${rowsHtml}</tbody>
+    </table></div>
+    <div class="addrow"><button class="btn ghost" data-act="insert">➕ Insert item</button></div>
+    <div class="toolbar">
+      <button class="btn ghost" data-act="clear">Reset this container</button>
+      <span id="saved" class="savednote"></span>
+      <span class="sp"></span>
+      <button class="btn ghost" data-act="xlsx">⬇ Export to Excel</button>
+      <button class="btn ghost" data-act="print">🖨 Print inspection sheet</button>
+      ${st.completed ? '<button class="btn primary" data-act="printrec">🖨 Print record</button>' : ''}
+    </div>`;
+
+  // wire events
+  const tbody = document.getElementById('tbody');
+  tbody.addEventListener('input', onRowChange);
+  tbody.addEventListener('change', onRowChange);
+  tbody.addEventListener('click', onRowChange);
+  resultEl.querySelector('[data-act=clear]').onclick = ()=>{
+    if(confirm('Reset ALL receiving data (including inserted rows and completion) for '+container+'?')){
+      delete STATE[container]; saveState(STATE); pushReset(container); show(container);
+    }
+  };
+  resultEl.querySelector('[data-act=insert]').onclick = ()=> insertItem(container);
+  resultEl.querySelector('[data-act=complete]').onclick = ()=> completeInspection(container);
+  resultEl.querySelector('[data-act=print]').onclick = ()=> printSheet(container, false);
+  resultEl.querySelector('[data-act=xlsx]').onclick = ()=> exportInspectionSheetXlsx(container);
+  const prb = resultEl.querySelector('[data-act=printrec]');
+  if(prb) prb.onclick = ()=> printSheet(container, true);
+
+  updateProgress();
+  renderInspBanner();
+  renderList();
+}
+
+function renderRow(row, r){
+  r = r || {good:"", dmg:"", condition:"", note:""};
+  const k = row.key;
+  const goodVal = (r.good==null?'':r.good), dmgVal = (r.dmg==null?'':r.dmg);
+  const idcell = row.custom
+    ? `<td><input class="cust" data-act="citem" placeholder="O'Reilly #" value="${esc(row.item)}"></td>`
+    : `<td class="item">${esc(row.item)}</td>`;
+  const rcell = row.custom
+    ? `<td><input class="cust" data-act="crandys" placeholder="RANDYS #" value="${esc(row.randys)}"></td>`
+    : `<td class="rpart">${esc(row.randys||'—')}</td>`;
+  const dcell = row.custom
+    ? `<td><input class="cust" data-act="cdesc" placeholder="description" value="${esc(row.desc)}"></td>`
+    : `<td class="desc">${esc(row.desc||'')}</td>`;
+  const opts = ['<option value="">—</option>'].concat(
+    CONDITIONS.map(o=>`<option value="${esc(o)}"${r.condition===o?' selected':''}>${esc(o)}</option>`)).join('');
+  return `<tr data-k="${esc(k)}" class="${rowClass(row, r)}">
+    ${idcell}${rcell}${dcell}
+    <td class="qexp">${row.exp===''?'<span class="muted">+add</span>':row.exp}</td>
+    <td class="center"><input type="number" min="0" step="1" class="good" placeholder="—" value="${esc(goodVal)}" data-act="good"></td>
+    <td class="center"><input type="number" min="0" step="1" class="dmg" placeholder="—" value="${esc(dmgVal)}" data-act="dmg"></td>
+    <td class="center"><select class="cond" data-act="cond">${opts}</select></td>
+    <td><input class="note" type="text" placeholder="note…" value="${esc(r.note||'')}" data-act="note"></td>
+    <td class="center">${row.custom?'<button class="rowdel" data-act="del" title="Remove inserted row">✕</button>':''}</td>
+  </tr>`;
+}
+
+const _pushTimers = {};
+function queuePush(container, k){          // debounce remote saves (esp. per-keystroke notes)
+  if(!REMOTE) return;
+  const id = container+"::"+k;
+  clearTimeout(_pushTimers[id]);
+  _pushTimers[id] = setTimeout(()=>{ delete _pushTimers[id]; pushRow(container, k); }, 600);
+}
+function onRowChange(e){
+  const tr = e.target.closest('tr'); if(!tr) return;
+  const act = e.target.getAttribute('data-act');
+  if(e.type==='click' && act!=='del') return;   // click only handles the row-delete button
+  const st = contState(activeContainer);
+  const k = tr.getAttribute('data-k'); const r = st.rows[k]; if(!r) return;
+  if(act==='del'){ deleteRow(activeContainer, k); return; }
+  if(act==='good') r.good = e.target.value;                   // keep string; '' = blank / not counted
+  else if(act==='dmg') r.dmg = e.target.value;
+  else if(act==='note') r.note = e.target.value;
+  else if(act==='cond') r.condition = e.target.value;
+  else if(act==='crandys') r.randys = e.target.value;
+  else if(act==='cdesc')   r.desc = e.target.value;
+  else if(act==='citem'){                                    // typing an O'Reilly # into an inserted row
+    r.item = e.target.value.trim();
+    const m = OREILLY_LOOKUP[r.item];
+    if(m){
+      if(!r.randys){ r.randys = m.randys; const ri=tr.querySelector('[data-act=crandys]'); if(ri) ri.value=m.randys; }
+      if(!r.desc){   r.desc = m.desc;     const di=tr.querySelector('[data-act=cdesc]');   if(di) di.value=m.desc; }
+    }
+  } else return;                                             // ignore clicks on non-action cells
+  tr.className = rowClass(rowMeta(k, r), r);
+  persist(); queuePush(activeContainer, k); updateProgress();
+}
+
+function insertItem(container){
+  const res = window.prompt("O'Reilly part # for the new row (optional — leave blank if unknown):");
+  if(res===null) return;                                     // cancelled
+  const num = res.trim();
+  const st = contState(container);
+  const k = newCustomKey();
+  const m = (num && OREILLY_LOOKUP[num]) || {randys:'', desc:''};
+  st.rows[k] = {good:"", dmg:"", condition:"", note:"", custom:true,
+                item:num, randys:m.randys||'', desc:m.desc||''};
+  persist(); pushRow(container, k); show(container);
+  const el = resultEl.querySelector(`tr[data-k="${CSS.escape(k)}"] input`);
+  if(el) el.focus();
+}
+
+function deleteRow(container, k){
+  const st = contState(container); const r = st.rows[k];
+  if(!r || !r.custom) return;
+  if(!confirm('Remove this inserted row?')) return;
+  delete st.rows[k];
+  persist(); pushDelete(container, k); show(container);
+}
+
+function completeInspection(container){
+  const c = CONT[container]; const st = contState(container);
+  const missing = displayRows(c).filter(x=> !counted(st.rows[x.key]));
+  if(missing.length && !confirm(missing.length+' row(s) have no Good/DMG quantity entered. Mark inspection COMPLETE and save anyway?')) return;
+  const res = window.prompt("Enter inspector name to complete this inspection:", "");
+  if(res===null) return;                                   // cancelled — do not complete
+  const name = res.trim();
+  if(!name && !confirm("No inspector name entered. Complete without a name?")) return;
+  EDITOR = name;                                           // attribution for this completion's saves
+  st.completed = true; st.completedBy = name; st.completedAt = new Date().toISOString();
+  persist();
+  pushBulk(container);       // save every row's Good/DMG/condition/notes (payloads capture EDITOR synchronously)
+  pushComplete(container);   // record who/when
+  EDITOR = "";               // don't keep the inspector "logged in"
+  show(container);
+}
+function renderInspBanner(){
+  const st = STATE[activeContainer]; const el = document.getElementById('inspbanner'); if(!el) return;
+  if(st && st.completed){
+    const who = st.completedBy ? (' by '+esc(st.completedBy)) : '';
+    const when = st.completedAt ? new Date(st.completedAt).toLocaleString() : '';
+    el.className = 'inspbanner done';
+    el.innerHTML = `✔ Inspection completed${who}${when?(' — '+when):''}. Records saved for retrieval. (Any further edits still save.)`;
+  } else { el.className='inspbanner'; el.innerHTML=''; }
+}
+
+let saveTimer=null;
+function persist(){
+  contState(activeContainer).updated = new Date().toISOString();
+  saveState(STATE);
+  const s = document.getElementById('saved'); if(s){ s.textContent='✓ Saved'; clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>s.textContent='',1200); }
+}
+
+function updateProgress(){
+  const c = CONT[activeContainer]; const st = contState(activeContainer);
+  const rows = displayRows(c);
+  const n = rows.length;
+  const nDone = rows.filter(x=> counted(st.rows[x.key])).length;
+  let goodTot=0, dmgTot=0;
+  for(const x of rows){ const r=st.rows[x.key]; if(!r) continue;
+    const g=Number(r.good); if(!isNaN(g)) goodTot+=g; const d=Number(r.dmg); if(!isNaN(d)) dmgTot+=d; }
+  const pct = n ? Math.round(nDone/n*100) : 0;
+  const pbar = document.getElementById('pbar');
+  if(pbar){ pbar.style.width = pct+'%'; pbar.style.background = (nDone===n && n)?'var(--ok)':'var(--brand-orange)'; }
+  const pt = document.getElementById('ptext');
+  if(pt) pt.textContent = `${nDone} / ${n} lines counted · ${goodTot} good · ${dmgTot} dmg · ${c.totalQty} expected`;
+  renderList();
+}
+
+// ---- Reporting tab ----
+function fmtMoney(n){ return '$'+(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtNum(n){ return (n||0).toLocaleString(); }
+function containerValue(c){ let v=0; for(const it of c.items) v += (it.qty||0)*(it.cost||0); return v; }
+function unitsOf(container, which){   // which: 'good' | 'dmg' | 'both'
+  const st = STATE[container]; if(!st) return 0;
+  let u=0;
+  for(const k in st.rows){ const r=st.rows[k];
+    if(which!=='dmg'){ const g=Number(r.good); if(!isNaN(g)) u+=g; }
+    if(which!=='good'){ const d=Number(r.dmg); if(!isNaN(d)) u+=d; }
+  }
+  return u;
+}
+function receivedUnits(container){ return unitsOf(container,'both'); }
+function computeReport(){
+  // flow: Incomplete -> Completed -> Credit & Closed
+  const incomplete=[], complete=[], closed=[];
+  for(const c of allContainers){
+    const st = STATE[c.container];
+    if(st && st.credited) closed.push(c);
+    else if(st && st.completed) complete.push(c);
+    else incomplete.push(c);
+  }
+  const agg = list => list.reduce((a,c)=>{
+    a.units+=c.totalQty; a.lines+=c.distinctItems; a.val+=containerValue(c);
+    a.recv+=unitsOf(c.container,'both'); a.dmg+=unitsOf(c.container,'dmg'); return a;
+  }, {units:0, lines:0, val:0, recv:0, dmg:0});
+  return {incomplete, complete, closed, inc:agg(incomplete), com:agg(complete), clo:agg(closed)};
+}
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=> t.classList.toggle('active', t.getAttribute('data-tab')===name));
+  document.getElementById('tab-inspection').style.display = name==='inspection'?'':'none';
+  document.getElementById('tab-reporting').style.display  = name==='reporting'?'':'none';
+  document.getElementById('tab-credits').style.display    = name==='credits'?'':'none';
+  if(name==='reporting' || name==='credits') renderReporting();   // renders from current state; use Refresh to pull latest
+}
+function renderReporting(){
+  const r = computeReport();
+
+  // --- incomplete tile ---
+  const incRows = r.incomplete.length ? r.incomplete
+      .sort((a,b)=> containerValue(b)-containerValue(a))
+      .map(c=>`<div class="reprow clickable" data-open="${esc(c.container)}">
+        <span class="grow"><span class="c1">${esc(c.container)}</span> <span class="c2">RGS ${esc(c.rgs)} · ${esc(c.dc||'')}</span></span>
+        <span class="rt">${fmtNum(c.totalQty)} units<br>${fmtMoney(containerValue(c))}</span>
+      </div>`).join('')
+    : '<div class="tileempty">🎉 No incomplete inspections.</div>';
+  document.getElementById('tile-incomplete').innerHTML = `
+    <h3>⏳ Incomplete inspections <span class="badge2" style="background:var(--brand-orange)">${r.incomplete.length}</span></h3>
+    <div class="kpis">
+      <div class="kpi"><div class="n">${fmtNum(r.incomplete.length)}</div><div class="l">Containers</div></div>
+      <div class="kpi"><div class="n">${fmtNum(r.inc.units)}</div><div class="l">Units not processed</div></div>
+      <div class="kpi"><div class="n">${fmtNum(r.inc.lines)}</div><div class="l">Line items</div></div>
+      <div class="kpi"><div class="n">${fmtMoney(r.inc.val)}</div><div class="l">Total value</div></div>
+    </div>
+    <div class="replist">${incRows}</div>`;
+  document.querySelectorAll('#tile-incomplete .reprow[data-open]').forEach(el=>{
+    el.onclick = ()=>{ switchTab('inspection'); show(el.getAttribute('data-open')); window.scrollTo(0,0); };
+  });
+
+  // --- completed tile (select -> export or mark credited & close) ---
+  const readyN = r.complete.filter(c=> c.gpCredit).length;    // GP already credited these
+  const gvComp = gpVariance(r.complete);
+  const comRows = r.complete.length
+    ? r.complete.sort(byCompletedDesc).map(c=> repRow(c, completedMeta(c), 'completed')).join('')
+    : '<div class="tileempty">No completed inspections yet. Mark a container complete on the Receiving Inspection tab.</div>';
+  document.getElementById('tile-complete').innerHTML = `
+    <h3>✅ Completed inspections <span class="badge2" style="background:var(--ok)">${r.complete.length}</span></h3>
+    ${kpiRow([[r.complete.length,'Containers'],[r.com.recv,'Units received'],[r.com.dmg,'Units damaged'],[r.com.lines,'Line items'],[r.com.val,'Total value',true]])}
+    ${readyN?`<div class="reconnote ok">💳 ${readyN} already credited in GP — ${fmtMoney(gvComp.gp)} credited of ${fmtMoney(gvComp.exp)} expected. Ready to close.</div>`:''}
+    <div class="tilefoot">
+      <label><input type="checkbox" class="rep-selall"> Select all</label>
+      <span class="sp"></span>
+      <button class="btn ghost" data-rep="export" ${r.complete.length?'':'disabled'}>⬇ Export</button>
+      <button class="btn primary" data-rep="credit" ${r.complete.length?'':'disabled'}>💳 Mark credited &amp; close</button>
+    </div>
+    <div class="replist">${comRows}</div>`;
+  wireTile('tile-complete', {
+    export: ()=> doExport('tile-complete'),
+    credit: ()=> creditSelected('tile-complete', true),
+  });
+
+  // --- credit & closed tile (archive; select -> export or reopen) ---
+  const missingN = r.closed.filter(c=> !c.gpCredit).length;   // closed but GP shows no credit
+  const gvClo = gpVariance(r.closed);
+  const cloRows = r.closed.length
+    ? r.closed.sort(byCreditedDesc).map(c=> repRow(c, closedMeta(c), 'closed')).join('')
+    : '<div class="tileempty">No credited records yet. Select completed containers and click “Mark credited &amp; close”.</div>';
+  document.getElementById('tile-closed').innerHTML = `
+    <h3>💳 Credit &amp; closed <span class="badge2" style="background:#2f6f9f">${r.closed.length}</span></h3>
+    ${kpiRow([[r.closed.length,'Containers'],[r.clo.recv,'Units received'],[r.clo.dmg,'Units damaged'],[r.clo.lines,'Line items'],[r.clo.val,'Total value',true]])}
+    ${gvClo.n?`<div class="reconnote ok">💳 GP credited ${fmtMoney(gvClo.gp)} of ${fmtMoney(gvClo.exp)} expected across ${gvClo.n} RGS — ${fmtMoney(gvClo.notCredited)} not credited.</div>`:''}
+    ${missingN?`<div class="reconnote warn">⚠ ${missingN} closed with no GP credit on file — verify.</div>`:''}
+    <div class="tilefoot">
+      <label><input type="checkbox" class="rep-selall"> Select all</label>
+      <span class="sp"></span>
+      <button class="btn ghost" data-rep="export" ${r.closed.length?'':'disabled'}>⬇ Export</button>
+      <button class="btn ghost" data-rep="reopen" ${r.closed.length?'':'disabled'}>↩ Reopen</button>
+    </div>
+    <div class="replist">${cloRows}</div>`;
+  wireTile('tile-closed', {
+    export: ()=> doExport('tile-closed'),
+    reopen: ()=> creditSelected('tile-closed', false),
+  });
+}
+function byCompletedDesc(a,b){ const A=STATE[a.container]||{}, B=STATE[b.container]||{}; return String(B.completedAt||'').localeCompare(String(A.completedAt||'')); }
+function byCreditedDesc(a,b){ const A=STATE[a.container]||{}, B=STATE[b.container]||{}; return String(B.creditedAt||'').localeCompare(String(A.creditedAt||'')); }
+function completedMeta(c){ const st=STATE[c.container]||{}; return '✅ ' + (st.completedBy?('by '+esc(st.completedBy)+' '):'') + (st.completedAt? new Date(st.completedAt).toLocaleDateString():''); }
+function closedMeta(c){ const st=STATE[c.container]||{};
+  const comp = (st.completedBy?('by '+esc(st.completedBy)+' '):'') + (st.completedAt? new Date(st.completedAt).toLocaleDateString():'');
+  const cred = st.creditedAt? ('💳 credited '+new Date(st.creditedAt).toLocaleDateString()) : '💳 credited';
+  return cred + (comp?(' · ✅ '+comp):''); }
+function kpiRow(items){
+  return '<div class="kpis">'+items.map(([n,l,money])=>
+    `<div class="kpi"><div class="n">${money?fmtMoney(n):fmtNum(n)}</div><div class="l">${l}</div></div>`).join('')+'</div>';
+}
+function gpBadge(c){
+  const g = c.gpCredit; if(!g) return '';
+  const exp = containerValue(c);
+  const extra = g.count>1 ? (' · '+g.count+' docs') : '';
+  const title = `GP posted return ${g.doc||''}${extra} on OZARK PURCHASING LLC (84441)`
+    + `\nExpected (RGA cost): ${fmtMoney(exp)}`
+    + `\nNot credited: ${fmtMoney(Math.max(0,exp-g.amount))}`
+    + `\n(credit is per RGS; may cover multiple containers)`;
+  return `<span class="gpok" title="${esc(title)}">💳 GP ${fmtMoney(g.amount)} / exp ${fmtMoney(exp)}${g.date?(' · '+esc(g.date)):''}</span>`;
+}
+// aggregate GP credit vs expected across a list of containers; GP credit is per-RGS, so dedupe it
+function gpVariance(list){
+  let exp=0, gp=0; const seen=new Set();
+  for(const c of list){
+    if(!c.gpCredit) continue;
+    exp += containerValue(c);
+    const key = String(c.rgs);
+    if(!seen.has(key)){ seen.add(key); gp += c.gpCredit.amount; }
+  }
+  return {exp, gp, notCredited: Math.max(0, exp-gp), n: seen.size};
+}
+function repRow(c, metaLine, mode){
+  let recon='';
+  if(mode==='completed' && c.gpCredit) recon=' gp-ready';       // GP already credited → ready to close
+  else if(mode==='closed' && !c.gpCredit) recon=' gp-missing';  // closed but no GP credit on file
+  return `<label class="reprow${recon}">
+    <input type="checkbox" class="rep-pick" value="${esc(c.container)}">
+    <span class="grow"><span class="c1">${esc(c.container)}</span> <span class="c2">RGS ${esc(c.rgs)} · ${esc(c.dc||'')} · 📅 ${esc(c.requestDateDisplay||'—')}</span><br><span class="c2">${metaLine} ${gpBadge(c)}</span></span>
+    <span class="rt">${fmtNum(unitsOf(c.container,'good'))} good · ${fmtNum(unitsOf(c.container,'dmg'))} dmg / ${fmtNum(c.totalQty)} exp</span>
+  </label>`;
+}
+function wireTile(tileId, actions){
+  const tile = document.getElementById(tileId); if(!tile) return;
+  const selall = tile.querySelector('.rep-selall');
+  if(selall) selall.onchange = ()=> tile.querySelectorAll('.rep-pick').forEach(cb=> cb.checked=selall.checked);
+  tile.querySelectorAll('[data-rep]').forEach(b=>{ const fn=actions[b.getAttribute('data-rep')]; if(fn) b.onclick=fn; });
+}
+function pickedIds(tileId){ return [...document.getElementById(tileId).querySelectorAll('.rep-pick:checked')].map(cb=>cb.value); }
+function doExport(tileId){
+  const ids = pickedIds(tileId);
+  if(!ids.length){ alert('Select at least one container to export.'); return; }
+  exportContainers(ids);
+}
+function pushCredit(container, credit){ if(REMOTE) postJSON({container, credit:!!credit}); }
+function creditSelected(tileId, credit){
+  const ids = pickedIds(tileId);
+  if(!ids.length){ alert('Select at least one container first.'); return; }
+  const verb = credit ? 'mark CREDITED & CLOSED' : 'REOPEN (move back to Completed)';
+  if(!confirm('Are you sure you want to '+verb+' '+ids.length+' container(s)?')) return;
+  for(const id of ids){
+    const st = contState(id);
+    st.credited = credit;
+    st.creditedAt = credit ? new Date().toISOString() : null;
+    pushCredit(id, credit);
+  }
+  saveState(STATE);
+  renderReporting();
+}
+function exportContainers(ids){
+  const rows = [];
+  rows.push(["O'Reilly RGA — Completed Inspection Export"]);
+  rows.push(['Exported', new Date().toLocaleString()]);
+  rows.push(['Containers', ids.length]);
+  rows.push([]);
+  rows.push(['Container','RGS','DC','Status','Completed By','Completed At','Credited At','O\'Reilly Item #','RANDYS Part #','Description',
+             'Expected Qty','Good Qty','DMG Qty','Condition (of DMG)','Note','Inserted?']);
+  for(const cid of ids){
+    const c = CONT[cid]; if(!c) continue;
+    const st = STATE[cid] || {rows:{}};
+    const status = st.credited ? 'Credit & Closed' : (st.completed ? 'Completed' : 'Incomplete');
+    const cby = st.completedBy||''; const cat = st.completedAt ? new Date(st.completedAt).toLocaleString() : '';
+    const crat = st.creditedAt ? new Date(st.creditedAt).toLocaleString() : '';
+    for(const row of displayRows(c)){
+      const rr = st.rows[row.key] || {};
+      const good = blank(rr.good) ? '' : rr.good;
+      const dmg  = blank(rr.dmg)  ? '' : rr.dmg;
+      rows.push([cid, c.rgs, c.dc||'', status, cby, cat, crat, row.item, row.randys, row.desc,
+                 (row.exp===''?'':row.exp), good, dmg, rr.condition||'', rr.note||'', row.custom?'Y':'']);
+    }
+  }
+  const csv = rows.map(r=> r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = ids.length===1
+    ? `RGA_${CONT[ids[0]].rgs}_${ids[0]}_inspection.csv`
+    : `RGA_completed_${ids.length}_containers.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.querySelectorAll('.tab').forEach(t=> t.onclick = ()=> switchTab(t.getAttribute('data-tab')));
+document.querySelectorAll('.rep-refresh').forEach(rr=> rr.onclick = ()=> manualRefresh());
+
+// ---- printable O'Reilly's Returns inspection sheet ----
+const INSP_ROWS_PER_PAGE = 28;   // blank rows filled per printed page
+function todayStr(){
+  const d = new Date();
+  return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();
+}
+// build the printable rows. filled=false -> blank OH/DAMAGED/NOTES (prep sheet);
+// filled=true -> populate OH=Good, DAMAGED=DMG, NOTES=condition/note (completed record)
+function printRows(c, filled){
+  if(!filled){
+    return c.items.map(it=>({ qty:it.qty, item:it.item, randys:it.randys||'', oh:'', dmg:'', notes:'' }));
+  }
+  const st = contState(c.container);
+  return displayRows(c).map(row=>{
+    const r = st.rows[row.key] || {};
+    const notes = [r.condition||'', r.note||''].filter(Boolean).join(' — ');
+    return { qty:(row.exp===''?'':row.exp), item:row.item, randys:row.randys||'',
+             oh:(blank(r.good)?'':r.good), dmg:(blank(r.dmg)?'':r.dmg), notes };
+  });
+}
+function inspPage(c, rows, pageNo, pageTot, meta){
+  let body = "";
+  for(let r=0; r<INSP_ROWS_PER_PAGE; r++){
+    const it = rows[r];
+    if(it){
+      body += `<tr><td class="c">${esc(it.qty)}</td><td class="c">${esc(it.item)}</td>`+
+              `<td>${esc(it.randys||'')}</td><td class="c">${esc(it.oh)}</td>`+
+              `<td class="c">${esc(it.dmg)}</td><td>${esc(it.notes||'')}</td></tr>`;
+    } else {
+      body += `<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+    }
+  }
+  return `<section class="sheet">
+    <div class="tophdr"><span>ASSIGNED TO: ${meta.assignedTo?esc(meta.assignedTo):'____________________'}</span><span>PAGE ${pageNo} OUT OF ${pageTot}</span></div>
+    <table class="insp">
+      <colgroup>
+        <col style="width:6%"><col style="width:12.2%"><col style="width:27.1%">
+        <col style="width:12.2%"><col style="width:11.6%"><col style="width:30.9%">
+      </colgroup>
+      <tbody>
+        <tr class="titlerow"><td colspan="6">O'REILLY'S RETURNS</td></tr>
+        <tr class="inforow">
+          <td colspan="2">DATE<span class="val">${esc(meta.dateStr||'')}</span></td>
+          <td colspan="1">RGS<span class="val">${esc(c.rgs)}</span></td>
+          <td colspan="3">LP<span class="val">${esc(c.container)}</span></td>
+        </tr>
+        <tr class="colhdr"><td>QTY</td><td>PROXY #</td><td>RRP PART #</td><td>OH</td><td>DAMAGED</td><td>NOTES</td></tr>
+      </tbody>
+      <tbody class="data">${body}</tbody>
+    </table>
+    <div class="foot"><span>QTY Total: <span class="ln">${esc(meta.qtyTotal!=null?meta.qtyTotal:'')}</span></span><span>OR Shipment Date: <span class="ln"></span></span></div>
+  </section>`;
+}
+function printSheet(container, filled){
+  const c = CONT[container]; if(!c) return;
+  const st = contState(container);
+  const allrows = printRows(c, filled);
+  const pages = [];
+  for(let i=0; i<allrows.length; i+=INSP_ROWS_PER_PAGE) pages.push(allrows.slice(i, i+INSP_ROWS_PER_PAGE));
+  if(!pages.length) pages.push([]);
+  let meta;
+  if(filled){
+    const totalRecv = allrows.reduce((s,x)=>{ const g=Number(x.oh), d=Number(x.dmg); return s+(isNaN(g)?0:g)+(isNaN(d)?0:d); },0);
+    meta = { assignedTo: st.completedBy||'',
+             dateStr: st.completedAt ? new Date(st.completedAt).toLocaleDateString() : todayStr(),
+             qtyTotal: totalRecv };
+  } else {
+    meta = { assignedTo:'', dateStr: c.requestDateDisplay || todayStr(), qtyTotal:'' };
+  }
+  document.getElementById('printroot').innerHTML =
+    pages.map((p,i)=> inspPage(c, p, i+1, pages.length, meta)).join('');
+  window.print();
+}
+
+// Export the SAME inspection-sheet layout as an Excel file (Excel-HTML, no libraries,
+// works offline). Blank prep-sheet format matching "Print inspection sheet".
+function exportInspectionSheetXlsx(container){
+  const c = CONT[container]; if(!c) return;
+  const rows = printRows(c, false);                       // QTY/PROXY/RRP PART filled, OH/DMG/NOTES blank
+  while(rows.length < INSP_ROWS_PER_PAGE) rows.push({qty:'',item:'',randys:'',oh:'',dmg:'',notes:''});
+  const dateStr = c.requestDateDisplay || todayStr();
+  const bd = 'border:0.5pt solid #000;';
+  const ctr = 'text-align:center;';
+  const cell = (txt, extra) => `<td style="${bd}${extra||''}">${esc(txt==null?'':txt)}</td>`;
+  const dataRows = rows.map(it=>
+    `<tr>${cell(it.qty,ctr)}${cell(it.item,ctr)}${cell(it.randys)}${cell(it.oh,ctr)}${cell(it.dmg,ctr)}${cell(it.notes)}</tr>`
+  ).join('');
+  const table = `
+    <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:10pt;">
+      <col width="45"><col width="90"><col width="200"><col width="55"><col width="80"><col width="230">
+      <tr>
+        <td colspan="3" style="font-weight:bold;">ASSIGNED TO:</td>
+        <td colspan="3" style="font-weight:bold;text-align:right;">PAGE ____ OUT OF ____</td>
+      </tr>
+      <tr><td colspan="6" style="${bd}text-align:center;font-weight:bold;font-size:14pt;">O'REILLY'S RETURNS</td></tr>
+      <tr>
+        <td colspan="2" style="${bd}font-weight:bold;">DATE: ${esc(dateStr)}</td>
+        <td colspan="1" style="${bd}font-weight:bold;">RGS: ${esc(c.rgs)}</td>
+        <td colspan="3" style="${bd}font-weight:bold;">LP: ${esc(c.container)}</td>
+      </tr>
+      <tr style="background:#eee;font-weight:bold;text-align:center;">
+        ${cell('QTY',ctr+'font-weight:bold;')}${cell('PROXY #',ctr+'font-weight:bold;')}${cell('RRP PART #',ctr+'font-weight:bold;')}${cell('OH',ctr+'font-weight:bold;')}${cell('DAMAGED',ctr+'font-weight:bold;')}${cell('NOTES',ctr+'font-weight:bold;')}
+      </tr>
+      ${dataRows}
+      <tr>
+        <td colspan="3" style="font-weight:bold;">QTY Total: ____________</td>
+        <td colspan="3" style="font-weight:bold;">OR Shipment Date: ____________</td>
+      </tr>
+    </table>`;
+  const html =
+    `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`+
+    `<head><meta charset="utf-8">`+
+    `<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>`+
+    `<x:Name>${esc(container).slice(0,31)}</x:Name><x:WorksheetOptions><x:Print><x:ValidPrinterInfo/></x:Print></x:WorksheetOptions>`+
+    `</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->`+
+    `</head><body>${table}</body></html>`;
+  const blob = new Blob(['﻿'+html], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `RGA_${c.rgs}_${container}_inspection_sheet.xls`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ---- CSV helpers (used by the Reporting tab export) ----
+function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function csvCell(v){ v=(v==null?'':String(v)); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+
+// ---- search wiring ----
+const q = document.getElementById('q');
+const qrgs = document.getElementById('qrgs');
+const filterBox = document.getElementById('filter');
+
+// ---- RGS number search (finds the container(s) tied to an RGS) ----
+function doRgsSearch(){
+  const v = qrgs.value.trim().replace(/[^0-9]/g,'');
+  activeContainer = null; renderList(v, 'rgs');
+  if(!v) return;
+  const exact = allContainers.filter(c=> String(c.rgs)===v);
+  const partial = allContainers.filter(c=> String(c.rgs).includes(v));
+  if(exact.length===1){ show(exact[0].container); qrgs.select(); return; }
+  if(exact.length>1){
+    resultEl.innerHTML = `<div class="notfound">RGS <b>${esc(v)}</b> has ${exact.length} containers. 👈 Pick one from the list on the left.</div>`; return;
+  }
+  if(partial.length===1){ show(partial[0].container); qrgs.select(); return; }
+  if(partial.length>1){
+    resultEl.innerHTML = `<div class="notfound">${partial.length} RGS numbers start with / contain “${esc(v)}”. 👈 Pick one from the list on the left.</div>`; return;
+  }
+  resultEl.innerHTML = `<div class="notfound">No RGS matches “${esc(v)}”. Check the number, or run <b>Refresh RGA Data</b> if this is a new request.</div>`;
+}
+qrgs.addEventListener('input', ()=> renderList(qrgs.value.replace(/[^0-9]/g,''), 'rgs'));
+qrgs.addEventListener('keydown', e=>{ if(e.key==='Enter') doRgsSearch(); });
+
+// open a container if the text resolves to exactly one; else return false
+function openIfSingle(v){
+  v = v.trim();
+  if(!v) return false;
+  if(CONT[v]){ show(v); return true; }                                   // exact container
+  const ci = Object.keys(CONT).find(k=> k.toLowerCase()===v.toLowerCase());
+  if(ci){ show(ci); return true; }                                       // case-insensitive
+  const digits = v.replace(/[^0-9]/g,'');
+  const byRgs = digits ? allContainers.filter(c=> String(c.rgs)===digits) : [];
+  if(byRgs.length===1){ show(byRgs[0].container); return true; }         // unique RGS
+  const m = matchContainers(v);
+  if(m.length===1){ show(m[0].container); return true; }                 // unique partial match
+  return false;
+}
+
+function doSearch(){
+  const v = q.value.trim();
+  if(!v) return;
+  if(openIfSingle(v)){ q.select(); return; }
+  const n = matchContainers(v).length;
+  activeContainer = null; renderList();
+  resultEl.innerHTML = n
+    ? `<div class="notfound">${n} containers match “${esc(v)}”. 👈 Pick the right one from the list on the left.</div>`
+    : `<div class="notfound">No container matches “${esc(v)}”. Check the number, or run <b>Refresh RGA Data</b> if this is a new request.</div>`;
+}
+
+// live partial-match: filter the list as they type (for when a scan won't read)
+q.addEventListener('input', ()=> renderList(q.value, 'any'));
+q.addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+filterBox.addEventListener('input', e=> renderList(e.target.value, 'any'));
+
+async function init(){
+  await pullAll();               // load shared receiving state (or mark local-only)
+  renderList();
+  setSynced();
+  q.focus();
+  const cl = document.getElementById('cloud');
+  if(cl && REMOTE){ cl.style.cursor='pointer'; cl.title='Click to refresh from server'; cl.onclick = manualRefresh; }
+}
+init();
+</script>
